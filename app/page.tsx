@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
 import AwsConnect from "@/app/components/AwsConnect";
@@ -475,7 +476,8 @@ function AssessmentsTrendCard({
   onRangeChange: (range: TrendRange) => void;
 }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const now = Date.now();
+  // Captured once on mount: Date.now() during render is impure (react-hooks/purity).
+  const [now] = useState(() => Date.now());
   const rangeDays: Record<TrendRange, number> = {
     "1D": 1, "1W": 7, "1M": 30, "3M": 90, "6M": 180,
   };
@@ -656,6 +658,7 @@ function AssessmentsTrendCard({
 // ─── Main App ─────────────────────────────────────────────────────────────────
 
 export default function DRScorer() {
+  const router = useRouter();
   const supabase = createClient();
   const [user, setUser] = useState<User | null>(null);
   const [view, setView] = useState<"scorer" | "dashboard" | "community" | "aws">("scorer"); // scorer | dashboard | community | aws
@@ -678,8 +681,8 @@ export default function DRScorer() {
   const [pendingExisting, setPendingExisting] = useState<{ id: string; name: string } | null>(null);
   const [pendingOverwriteLoading, setPendingOverwriteLoading] = useState(false);
   const [saveResultMessage, setSaveResultMessage] = useState<string | null>(null);
-  const [lastUpdateResponse, setLastUpdateResponse] = useState<any>(null);
-  const [lastFetchResponse, setLastFetchResponse] = useState<any>(null);
+  const [lastUpdateResponse, setLastUpdateResponse] = useState<unknown>(null);
+  const [lastFetchResponse, setLastFetchResponse] = useState<unknown>(null);
   const [activeAssessmentId, setActiveAssessmentId] = useState<string | null>(null);
   const [activeAssessmentSourceName, setActiveAssessmentSourceName] = useState<string | null>(null);
   const [pendingDeleteAssessment, setPendingDeleteAssessment] = useState<{ id: string; name: string } | null>(null);
@@ -847,7 +850,7 @@ export default function DRScorer() {
 
   const handleSave = async () => {
     if (!user) {
-      window.location.href = "/auth";
+      router.push("/auth");
       return;
     }
     const trimmedName = assessmentName.trim();
@@ -1056,7 +1059,7 @@ export default function DRScorer() {
 
   const handleShareExperience = async () => {
     if (!user) {
-      window.location.href = "/auth";
+      router.push("/auth");
       return;
     }
 
@@ -1238,7 +1241,7 @@ export default function DRScorer() {
             </div>
           ) : (
             <button
-              onClick={() => { window.location.href = "/auth"; }}
+              onClick={() => { router.push("/auth"); }}
               style={{ fontSize: 13, padding: "7px 14px", borderRadius: 8, border: "none",
                 background: "#1E293B", color: "white", cursor: "pointer", fontWeight: 500 }}>
               Sign in
@@ -1264,6 +1267,9 @@ export default function DRScorer() {
                         fontSize: 13, color: "#1E293B", outline: "none", background: "#F8FAFC" }} />
                     {saveError && (
                       <div style={{ marginTop: 8, fontSize: 12, color: "#B91C1C" }}>{saveError}</div>
+                    )}
+                    {saveResultMessage && !saveError && (
+                      <div style={{ marginTop: 8, fontSize: 12, color: "#065F46" }}>{saveResultMessage}</div>
                     )}
                   </div>
                   <div style={{ minWidth: isMobile ? "100%" : 160 }}>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
 export default function AuthPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
@@ -22,12 +24,12 @@ export default function AuthPage() {
       setMessage(response.error.message);
     } else if (isSignUp) {
       if (response.data.session) {
-        window.location.href = "/";
+        router.push("/");
       } else {
         setMessage("Check your email to confirm your account.");
       }
     } else {
-      window.location.href = "/";
+      router.push("/");
     }
     setLoading(false);
   };
