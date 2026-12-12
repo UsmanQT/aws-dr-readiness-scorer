@@ -1,5 +1,7 @@
 # DRscore
 
+[![CI](https://github.com/UsmanQT/dr_scorer/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/UsmanQT/dr_scorer/actions/workflows/ci.yml)
+
 AWS Disaster Recovery Readiness Scorer built with Next.js + Supabase.
 
 Assess your DR posture, save assessments, compare against community benchmark data, and collect practical recovery tips from other teams.
@@ -110,6 +112,7 @@ npm run dev    # local development
 npm run build  # production build
 npm run start  # run production build
 npm run lint   # lint checks
+npm run typecheck  # TypeScript type checks
 ```
 
 ## Deploying to Vercel
