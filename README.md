@@ -1,6 +1,6 @@
 # DRscore
 
-[![CI](https://github.com/UsmanQT/dr_scorer/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/UsmanQT/dr_scorer/actions/workflows/ci.yml)
+[![CI](https://github.com/UsmanQT/aws-dr-readiness-scorer/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/UsmanQT/aws-dr-readiness-scorer/actions/workflows/ci.yml)
 
 AWS Disaster Recovery Readiness Scorer built with Next.js + Supabase.
 
